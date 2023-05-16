@@ -1,1 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Mis paletas
+// $dark-theme: mat.define-dark-theme((
+//   color: (
+//     primary: mat.define-palette($dark-palette),
+//     accent: mat.define-palette(mat.$indigo-palette),
+//     warn: mat.define-palette(mat.$amber-palette),
+//   ),
+//   typography: mat.define-typography-config(),
+//   density: 0,
+// ));
+
+$light-theme: mat.define-light-theme((
+  color: (
+    primary: mat.define-palette(mat.$indigo-palette),
+    accent: mat.define-palette(mat.$amber-palette, A200, A100, A400),
+    warn: mat.define-palette(mat.$red-palette),
+  ),
+  density: 0,
+));
+
+// Apply the dark theme by default
+@include mat.all-component-themes($light-theme);
+
+// Apply the light theme only when the user prefers light themes.
+// @media (prefers-color-scheme: light) {
+//   @include mat.all-component-themes($light-theme);
+// }
+
+body {
+  font-family: var(--font-family);
+
+  padding: 0;
+  margin: 0;
+
+  box-sizing: border-box;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

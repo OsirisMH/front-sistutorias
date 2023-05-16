@@ -1,0 +1,45 @@
+<div class="root">
+  <div class="card">
+    <div class="logo-container">
+      <img class="img" src="assets/images/FIC.png" alt="Logo FIC" width="70px">
+      <p class="title-container">
+        <span class="logo-title">Facultad de Informática Culiacán</span>
+        <span class="logo-subtitle">Sistema de Adminsitración - Tutorías</span>
+      </p>
+    </div>
+    <div class="contenido">
+      <form autocomplete="off" [formGroup]="miFormulario" class="form" (ngSubmit)="iniciarSesion()">
+        <span class="title">Iniciar sesión</span>
+
+        <!-- Correo -->
+        <mat-form-field class="textfield" appearance="outline">
+          <mat-label>Email</mat-label>
+          <input type="email" matInput formControlName="email" [errorStateMatcher]="matcher" placeholder="ejemplo@info.uas.edu.mx">
+          <mat-hint class="hint">Utiliza el correo que te proporcionó la facultad.</mat-hint>
+          <mat-error class="error-hint" *ngIf="tieneError('email')">
+            <mat-icon>error</mat-icon>
+            {{ obtenerMensajeError('email') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Contraseña -->
+        <mat-form-field appearance="outline" class="textfield">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="ocultar ? 'password' : 'text'" formControlName="password">
+          <button mat-icon-button matSuffix (click)="ocultar = !ocultar" [attr.aria-label]="'Ocultar contraseña'" [attr.aria-pressed]="ocultar">
+            <mat-icon>{{ocultar ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-error class="error-hint" *ngIf="tieneError('password')">
+            <mat-icon>error</mat-icon>
+            La contraseña es obligatoria
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary">
+          Acceder
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

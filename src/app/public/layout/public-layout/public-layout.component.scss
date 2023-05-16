@@ -1,0 +1,36 @@
+.toolbar {
+  background-color: #FFF;
+  justify-content: space-around;
+}
+
+.logo-container {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+
+  .logo-title {
+    color: #5c5c5c;
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+
+.link {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.login {
+  font-size: 14px;
+  font-weight: 500;
+  color: #5c5c5c;
+
+  mat-icon {
+    width: auto;
+    height: auto;
+    font-size: 28px;
+  }
+}

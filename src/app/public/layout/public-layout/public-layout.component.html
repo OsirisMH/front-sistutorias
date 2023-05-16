@@ -1,0 +1,24 @@
+<mat-toolbar class="toolbar">
+  <div class="logo-container">
+    <img src="assets/images/FIC.png" alt="" width="50px" height="50px">
+    <span class="logo-title">SISTutorias</span>
+  </div>
+  
+  <nav mat-tab-nav-bar [backgroundColor]="background" [tabPanel]="tabPanel">
+    <a mat-tab-link *ngFor="let link of links"
+      (click)="activeLink = link"
+      [active]="activeLink == link"
+      class="link"
+    >
+      {{link}}
+    </a>
+  </nav>
+
+  <button mat-button class="login">
+    Iniciar sesión
+    <mat-icon iconPositionEnd>manage_accounts</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+<router-outlet></router-outlet>

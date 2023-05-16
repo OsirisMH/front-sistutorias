@@ -1,0 +1,89 @@
+.picture {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+
+  img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+  }
+  
+  figcaption {
+    z-index: 9999;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-left: 5rem;
+    padding-top: 3rem;
+    color: #FFF;
+    font-size: 14px;
+    font-weight: 500;
+
+    h2 {
+      font-size: 40px;
+      font-weight: 700;
+    }
+
+    p {
+      text-align: justify;
+      max-width: 50%;
+      font-size: 25px;
+      font-weight: 500;
+    }
+  }
+
+  .highlight {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 400px;
+  z-index: 999;
+}
+
+.seccion {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 40%;
+  }
+
+  img {
+    object-fit: cover;
+    filter: drop-shadow( 5px 5px 10px #9d9d9d );
+    width: 35%;
+  }
+
+  padding: 3rem;
+
+  .titulo {
+    font-size: 35px;
+    font-weight: 400;
+    margin: 0;
+    margin-bottom: 1rem;
+  }
+
+  .parrafo {
+    &.title { font-weight: 500; }
+    font-size: 16px;
+    text-align: justify;
+    line-height: 1.5;
+  }
+}
