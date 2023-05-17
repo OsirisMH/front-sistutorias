@@ -42,7 +42,7 @@
 }
 
 .overlay {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.4);
   position: absolute;
   top: 0;
   left: 0;
@@ -82,8 +82,8 @@
 
   .parrafo {
     &.title { font-weight: 500; }
-    font-size: 16px;
+    font-size: 1.2rem;
     text-align: justify;
-    line-height: 1.5;
+    line-height: 1.3;
   }
 }

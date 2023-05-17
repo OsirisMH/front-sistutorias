@@ -1,0 +1,20 @@
+<mat-toolbar class="flex mat-elevation-z4 gap-10 w-full h-fit sticky top-0 z-50 backdrop-blur-sm bg-white/80">
+  <app-logo></app-logo>
+  
+  <nav mat-tab-nav-bar>
+    <a mat-tab-link *ngFor="let link of links"
+      (click)="activeLink = link"
+      [active]="activeLink == link"
+      class="text-white text-sm font-medium"
+    >
+      {{link}}
+    </a>
+  </nav>
+
+  <div class="flex flex-1 justify-end">
+    <button routerLink="auth/login" mat-button class="text-blue-900 text-sm justify-self-end border border-blue-900 border-solid rounded-none">
+      <mat-icon>account_circle</mat-icon>
+      Acceder
+    </button>
+  </div>
+</mat-toolbar>

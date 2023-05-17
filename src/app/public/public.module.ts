@@ -6,18 +6,25 @@ import { MatIconModule } from '@angular/material/icon'
 import { MatButtonModule } from '@angular/material/button'
 
 import { PublicRoutingModule } from './public-routing.module';
-import { PublicLayoutComponent } from './layout/public-layout/public-layout.component';
-import { HomePageComponent } from './page/home-page/home-page.component';
+import { SharedModule } from '../shared/shared.module';
 
+import { PublicLayoutComponent } from './layout/public-layout/public-layout.component';
+import { HeaderLayoutComponent } from './layout/header-layout/header-layout.component';
+import { FooterLayoutComponent } from './layout/footer-layout/footer-layout.component';
+
+import { HomePageComponent } from './page/home-page/home-page.component';
 
 @NgModule({
   declarations: [
     PublicLayoutComponent,
-    HomePageComponent
+    HomePageComponent,
+    HeaderLayoutComponent,
+    FooterLayoutComponent,
   ],
   imports: [
     CommonModule,
     PublicRoutingModule,
+    SharedModule,
     MatToolbarModule,
     MatTabsModule,
     MatIconModule,
