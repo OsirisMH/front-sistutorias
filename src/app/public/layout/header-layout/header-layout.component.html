@@ -1,13 +1,15 @@
 <mat-toolbar class="flex mat-elevation-z4 gap-10 w-full h-fit sticky top-0 z-50 backdrop-blur-sm bg-white/80">
   <app-logo></app-logo>
   
-  <nav mat-tab-nav-bar>
-    <a mat-tab-link *ngFor="let link of links"
-      (click)="activeLink = link"
-      [active]="activeLink == link"
-      class="text-white text-sm font-medium"
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+    <a mat-tab-link
+      *ngFor="let link of links"
+      [routerLink]="link.path"
+      routerLinkActive #rla="routerLinkActive"
+      class="text-white text-sm font-medium list-none"
+      [active]="rla.isActive"
     >
-      {{link}}
+      {{link.label}}
     </a>
   </nav>
 
@@ -18,3 +20,7 @@
     </button>
   </div>
 </mat-toolbar>
+
+<mat-tab-nav-panel #tabPanel>
+  <router-outlet></router-outlet>
+</mat-tab-nav-panel>

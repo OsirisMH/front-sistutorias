@@ -9,7 +9,7 @@ const routes: Routes = [
     component: AuthLayoutComponent,
     children: [
       { path: 'login', component: LoginPageComponent },
-      { path: '**', redirectTo: 'login' }
+      { path: 'inicio', redirectTo: 'login' }
     ],
   }
 ];
