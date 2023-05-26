@@ -1,7 +1,27 @@
-# Sistutorias
+# SISTutorias - Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.0.
+## Descripción
+Apliación web para la gestión de tutorías de la Facultad de Informática Culiacán. Esta aplicación es la parte del frontend, la cual se encarga de la interacción con el usuario. Está desarrollada con el framework Angular 16.x.x y utiliza el lenguaje de programación TypeScript. Además, utiliza el framework de diseño Material Design para la interfaz de usuario junto con TailwindCSS para el diseño de la misma.
 
+## Requisitos
+- NodeJS 18.16.0
+- Angular 16.x.x
+- TypeScript --lts
+
+## Instalación
+1. Clonar el repositorio
+2. Instalar las dependencias con el comando `npm install`
+3. Recuerda tener instalado el backend y configurar la URL en el archivo `src/environments/environment.ts` en la variable `baseUrl`
+
+## Ejecución
+1. Ejecutar el comando `ng serve` para iniciar el servidor de desarrollo
+2. Abrir el navegador en la dirección `http://localhost:4200/`
+3. La aplicación se recargará automáticamente si se realizan cambios en los archivos fuente
+
+
+
+
+# Boilerplate Angular
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.

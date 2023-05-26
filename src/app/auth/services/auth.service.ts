@@ -14,8 +14,7 @@ export class AuthService {
 
   constructor() { }
 
-  iniciarSesion(correo: string, password: string): Observable<boolean> {
-
-    return of(true);
+  iniciarSesion(username: string, password: string): Observable<boolean> {
+    return this.http.post<any>(`${this.baseURL}/api/v1/auth/iniciar-sesion`, { username, password });
   }
 }

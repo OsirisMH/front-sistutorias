@@ -3,6 +3,8 @@ import { FormBuilder, FormControl, FormGroupDirective, NgForm, Validators } from
 import { ErrorStateMatcher } from '@angular/material/core';
 import { Router } from '@angular/router';
 
+import { AuthService } from '../../services/auth.service';
+
 export class MyErrorStateMatcher implements ErrorStateMatcher {
   isErrorState(control: FormControl | null, form: FormGroupDirective | NgForm | null): boolean {
     const isSubmitted = form && form.submitted;
@@ -18,13 +20,14 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
 export class LoginPageComponent {
   private fb = inject( FormBuilder );
   private router = inject( Router );
+  private authService = inject( AuthService );
 
   public matcher = new MyErrorStateMatcher();
   public ocultar = true;
   public error = false;
 
   public miFormulario = this.fb.group({
-    email: ['', [ Validators.required, Validators.email ]],
+    email: ['', [ Validators.required ]],
     password: ['', [ Validators.required ]],
   });
 
@@ -36,10 +39,9 @@ export class LoginPageComponent {
   }
 
   obtenerMensajeError( campo: string ): string {
-    const { required, email } = this.miFormulario.get( campo )?.errors!;
+    const { required } = this.miFormulario.get( campo )?.errors!;
     
     if ( required ) return 'El correo es obligatorio';
-    if ( email ) return 'El correo no tiene un formato válido';
 
     return '';
   }
@@ -50,7 +52,14 @@ export class LoginPageComponent {
       return;
     }
 
-    console.log( this.miFormulario.value );
-    this.router.navigateByUrl( '/admon/inicio' );
+    this.authService.iniciarSesion( this.miFormulario.value.email!, this.miFormulario.value.password! )
+      .subscribe((resp: any) => {
+        if ( resp.ok === true ) {
+          console.log( 'Inició sesión' );
+          this.router.navigateByUrl( '/admon/inicio' );
+        } else {
+          this.error = true;
+        }
+      });
   }
 }

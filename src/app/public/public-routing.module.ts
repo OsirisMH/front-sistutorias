@@ -17,7 +17,6 @@ const routes: Routes = [
       { path: 'necesitas-asesorias', component: NecesitasAsesoriasComponent },
       { path: 'quieres-ser-asesor', component: QuieresSerAsesorComponent },
       { path: 'quienes-somos', component: QuienesSomosComponent },
-      { path: '**', redirectTo: 'inicio' }
     ],
   }
 ];
