@@ -1,0 +1,220 @@
+$sidebar-width: 280px;
+$sidebar-width-collapsed: 86px;
+
+.sidebar, .sidebar:hover {
+  width: $sidebar-width;
+  padding-left: 16px;
+  padding-right: 16px;
+
+  transition: all 0.2s ease 0ms;
+
+  & .brand {
+    button {
+      visibility: visible;
+      opacity: 1;
+      transition: all 0.2s ease 0s;
+    }
+
+    .logo {
+      padding-left: 0.3rem;
+      transition: padding-left 200ms ease 0ms;
+
+      .logo-text {
+        opacity: 1;
+        transition: all 0.2s ease 0ms;
+      }
+    }
+
+  }
+
+  & nav .menu-container .wrapper {
+    & .seccion {
+      h5 {
+        height: 16px;
+        opacity: 1;
+        margin-bottom: 1rem !important;
+        
+        transition: opacity 100ms ease 0ms,
+                    height 100ms ease 300ms,
+                    margin-bottom 100ms ease 300ms;
+      }
+
+      .menu-item {
+        a {
+          justify-content: flex-start;
+          padding-inline: 1.2rem;
+          padding-block: 1.5rem;
+
+          span {
+            white-space: initial !important;
+            opacity: 1 !important;
+            transition: all 0.2s ease 0s;
+          }
+        }
+      }
+    }
+
+    & .divider { }
+  }
+}
+
+.collapsed {
+  height: 100vh;
+  padding-left: 8px;
+  padding-right: 8px;
+  position: fixed;
+  width: $sidebar-width-collapsed;
+  z-index: 1200;
+  background-color: rgb(255, 255, 255);
+  transition: all 0.2s ease 100ms;
+
+  & .brand {
+    button {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .logo {
+      padding-left: 1.15rem;
+      
+      .logo-text {
+        opacity: 0;
+      }
+    }
+
+  }
+
+  & nav .menu-container .wrapper {
+    & .seccion {
+      h5 {
+        height: 0px;
+        opacity: 0;
+        margin: 0 !important;
+      }
+
+      .menu-item {
+        a {
+          min-width: auto;
+          
+          mat-icon {
+            overflow: initial;
+          }
+
+          span {
+            white-space: nowrap !important;
+            opacity: 0 !important;
+          }
+        }
+      }
+    }
+
+    & .divider { } 
+  }
+}
+
+.collapsed:hover .brand app-logo {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.collapsed:hover nav .menu-container .wrapper .seccion {
+  h5 {
+    transition: height 100ms ease 0ms,
+                margin-bottom 100ms ease 0ms,
+                opacity 350ms ease 100ms !important;
+  }
+}
+
+.cuerpo {
+  padding-left: 3rem;
+  padding-right: 3rem;
+  transition: all 0.3s ease 0s;
+  width: calc(100% - $sidebar-width);
+  margin-left: $sidebar-width;
+}
+
+.collapsed + .cuerpo {
+  width: calc(100% - $sidebar-width-collapsed);
+  margin-left: $sidebar-width-collapsed;
+}
+
+.contenedor {
+  @media (min-width: 1200px) {
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .appbar {
+    transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    background-image: none;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0px;
+    left: auto;
+    right: 0px;
+    z-index: 11;
+    box-shadow: none;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    backdrop-filter: blur(6px);
+    background-color: transparent;
+    color: rgb(18, 31, 67);
+  }
+  
+  .contenido {
+    padding-bottom: 32px;
+    padding-top: 16px;
+  }
+}
+
+.menu-container {
+  overflow-x: hidden;
+  max-height: calc(100vh - 70px);
+
+  .wrapper {
+    margin: 0;
+    width: inherit;
+    height: inherit;
+    max-width: inherit;
+    max-height: inherit;
+
+    overflow: auto;
+
+    .offset {
+      position: absolute;
+      padding: 0;
+      margin: 0;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      right: 0;
+
+      .wrapper {
+        direction: inherit;
+        box-sizing: border-box!important;
+        position: relative;
+        display: block;
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        max-height: 100%;
+      }
+    }
+  }
+}
+
+.menu-item {
+  h5 {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.0075em;
+    margin: 0;
+    padding: 0;
+    color: rgb(18, 31, 67);
+  }
+}

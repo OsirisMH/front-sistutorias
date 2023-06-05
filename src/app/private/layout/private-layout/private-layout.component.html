@@ -1,2 +1,253 @@
-<p>private-layout works!</p>
-<router-outlet></router-outlet>
+<aside
+  #sidebar
+  class="sidebar h-full bg-white flex flex-col py-6 box-border fixed z-50"
+>
+  <nav>
+    <!-- Brand -->
+    <div class="brand flex justify-between items-center">
+      <div class="logo flex items-center gap-2" id="logo">
+        <img src="assets/images/FIC.png" alt="" width="32px" height="32px">
+        <span class="text-base font-bold tracking-wider uppercase logo-text">SYSTutorias</span>
+      </div>
+
+      <button id="btnMenu" mat-icon-button aria-label="boton de menu" (click)="colapsarMenu()">
+        <mat-icon class="text-neutral-600 rotate-180">start</mat-icon>
+      </button>
+    </div>
+
+    <!-- Menu -->
+    <div class="menu-container">
+      <div class="wrapper p-2">
+
+        <!-- Sección Dashboard-->
+        <div class="seccion flex flex-col gap-1 my-4">
+          
+          <!-- Titulo de la sección -->
+          <h5 class="text-slate-800 tracking-wider mb-4">Dashboard</h5>
+
+          <!-- Opciones 1 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/inicio"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>dashboard</mat-icon>
+              <span>Inicio</span>
+            </a>
+          </div>
+
+          <!-- Opcion 2 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/mapa"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>layers</mat-icon>
+              <span>Mapa</span>
+            </a>
+          </div>
+
+        </div>
+
+        <div class="divider h-[1px] w-full bg-neutral-300 mb-8"></div>
+
+        <!-- Sección Actividades -->
+        <div class="seccion flex flex-col gap-1 my-4">
+          
+          <!-- Titulo de la sección -->
+          <h5 class="text-slate-800 tracking-wider mb-4">Actividades</h5>
+
+          <!-- Opciones 1 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/actividades/asesorias"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>cast_for_education</mat-icon>
+              <span>Asesorías</span>
+            </a>
+          </div>
+
+          <!-- Opcion 2 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/actividades/pendientes"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>checklist</mat-icon>
+              <span>Pendientes</span>
+            </a>
+          </div>
+
+        </div>
+
+        <div class="h-[1px] w-full bg-neutral-300 mb-8"></div>
+
+        <!-- Sección Catálogos -->
+        <div class="seccion flex flex-col gap-1 my-4">
+          
+          <!-- Titulo de la sección -->
+          <h5 class="text-slate-800 tracking-wider mb-4">Actividades</h5>
+
+          <!-- Opciones 1 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/asesorias"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>account_circle</mat-icon>
+              <span>Usuarios</span>
+            </a>
+          </div>
+
+          <!-- Opcion 2 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/asesores"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>badge</mat-icon>
+              <span>Asesores</span>
+            </a>
+          </div>
+
+          <!-- Opcion 3 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/maestros"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>supervisor_account</mat-icon>
+              <span>Maestros</span>
+            </a>
+          </div>
+
+          <!-- Opcion 4 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/alumnos"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>school</mat-icon>
+              <span>Alumnos</span>
+            </a>
+          </div>
+
+          <!-- Opcion 5 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/materias"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>auto_stories</mat-icon>
+              <span>Materias</span>
+            </a>
+          </div>
+
+        </div>
+
+        <div class="h-[1px] w-full bg-neutral-300 mb-8"></div>
+
+        <!-- Sección Catálogos -->
+        <div class="seccion flex flex-col gap-1 my-4">
+          
+          <!-- Titulo de la sección -->
+          <h5 class="text-slate-800 tracking-wider mb-4">Actividades</h5>
+
+          <!-- Opciones 1 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/asesorias"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>account_circle</mat-icon>
+              <span>Usuarios</span>
+            </a>
+          </div>
+
+          <!-- Opcion 2 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/asesores"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>badge</mat-icon>
+              <span>Asesores</span>
+            </a>
+          </div>
+
+          <!-- Opcion 3 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/maestros"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>supervisor_account</mat-icon>
+              <span>Maestros</span>
+            </a>
+          </div>
+
+          <!-- Opcion 4 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/alumnos"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>school</mat-icon>
+              <span>Alumnos</span>
+            </a>
+          </div>
+
+          <!-- Opcion 5 -->
+          <div class="menu-item flex w-full">
+            <a
+              mat-button
+              routerLink="/admon/catalogos/materias"
+              class="w-full no-underline gap-2 flex text-[14px] text-neutral-600"
+              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+            >
+              <mat-icon>auto_stories</mat-icon>
+              <span>Materias</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </nav>
+</aside>
+
+
+<main class="cuerpo bg-slate-100">
+  <div class="contenedor">
+    <header class="appbar"></header>
+    <router-outlet class="contenido"></router-outlet>
+  </div>
+</main>

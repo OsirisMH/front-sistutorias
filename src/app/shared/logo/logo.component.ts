@@ -3,9 +3,9 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-logo',
   template: `
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2" id="logo">
       <img src="assets/images/FIC.png" alt="" width="32px" height="32px">
-      <span class="text-base font-bold tracking-wider" [ngClass]="class">SYSTutorias</span>
+      <span class="text-base font-bold tracking-wider uppercase" [ngClass]="class">SYSTutorias</span>
     </div>
   `,
 })
