@@ -41,6 +41,7 @@ $sidebar-width-collapsed: 86px;
 
       .menu-item {
         a {
+          @apply text-neutral-600;
           justify-content: flex-start;
           padding-inline: 1.2rem;
           padding-block: 1.5rem;
