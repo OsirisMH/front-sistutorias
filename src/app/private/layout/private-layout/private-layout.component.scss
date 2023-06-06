@@ -21,6 +21,7 @@ $sidebar-width-collapsed: 86px;
 
       .logo-text {
         opacity: 1;
+        display: inline-block;
         transition: all 0.2s ease 0ms;
       }
     }
@@ -78,6 +79,7 @@ $sidebar-width-collapsed: 86px;
       
       .logo-text {
         opacity: 0;
+        display: none;
       }
     }
 
@@ -235,6 +237,8 @@ $sidebar-width-collapsed: 86px;
     left: 0px !important;
 
     transition: transform 0.2s ease 0ms;
+
+    & .brand .logo .logo-text { display: inline-block; }
   }
 
   .collapsed {
