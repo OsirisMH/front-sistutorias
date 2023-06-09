@@ -12,10 +12,10 @@ import { PublicLayoutComponent } from './layout/public-layout/public-layout.comp
 import { HeaderLayoutComponent } from './layout/header-layout/header-layout.component';
 import { FooterLayoutComponent } from './layout/footer-layout/footer-layout.component';
 
-import { HomePageComponent } from './page/home-page/home-page.component';
-import { NecesitasAsesoriasComponent } from './page/necesitas-asesorias/necesitas-asesorias.component';
-import { QuieresSerAsesorComponent } from './page/quieres-ser-asesor/quieres-ser-asesor.component';
-import { QuienesSomosComponent } from './page/quienes-somos/quienes-somos.component';
+import { HomePageComponent } from './pages/home-page/home-page.component';
+import { NecesitasAsesoriasComponent } from './pages/necesitas-asesorias/necesitas-asesorias.component';
+import { QuieresSerAsesorComponent } from './pages/quieres-ser-asesor/quieres-ser-asesor.component';
+import { QuienesSomosComponent } from './pages/quienes-somos/quienes-somos.component';
 
 @NgModule({
   declarations: [

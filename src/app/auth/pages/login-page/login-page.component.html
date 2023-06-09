@@ -1,5 +1,5 @@
 <div class="root">
-  <div class="card">
+  <div class="card flex flex-col justify-center">
     <div class="logo-container">
       <img class="img" src="assets/images/FIC.png" alt="Logo FIC" width="70px">
       <p class="title-container">
@@ -9,24 +9,30 @@
     </div>
     <div class="contenido">
       <form autocomplete="off" [formGroup]="miFormulario" class="form" (ngSubmit)="iniciarSesion()">
-        <span class="title">Iniciar sesión</span>
+        <span class="title mb-2">Iniciar sesión</span>
 
-        <!-- Correo -->
-        <mat-form-field class="textfield" appearance="outline">
-          <mat-label>Email</mat-label>
-          <input type="email" matInput formControlName="email" [errorStateMatcher]="matcher" placeholder="ejemplo@info.uas.edu.mx">
-          <mat-hint class="hint">Utiliza el correo que te proporcionó la facultad.</mat-hint>
-          <mat-error class="error-hint" *ngIf="tieneError('email')">
+        <!-- Usuario -->
+        <mat-form-field class="textfield" appearance="fill">
+          <mat-label class="label">Usuario</mat-label>
+          <input matInput formControlName="usuario" [errorStateMatcher]="matcher" placeholder="Nombre de usuario, correo o telefono">
+          <mat-error class="error-hint" *ngIf="tieneError('usuario')">
             <mat-icon>error</mat-icon>
-            {{ obtenerMensajeError('email') }}
+            {{ obtenerMensajeError('usuario') }}
           </mat-error>
         </mat-form-field>
 
         <!-- Contraseña -->
-        <mat-form-field appearance="outline" class="textfield">
-          <mat-label>Contraseña</mat-label>
-          <input matInput [type]="ocultar ? 'password' : 'text'" formControlName="password">
-          <button mat-icon-button matSuffix (click)="ocultar = !ocultar" [attr.aria-label]="'Ocultar contraseña'" [attr.aria-pressed]="ocultar">
+        <mat-form-field class="textfield" appearance="fill">
+          <mat-label class="label">Contraseña</mat-label>
+          <input matInput [type]="tipoInputPassword" formControlName="password">
+          <button
+            matSuffix
+            mat-icon-button
+            [attr.aria-label]="'Ocultar contraseña'"
+            [attr.aria-pressed]="ocultar"
+            (click)="ocultar = !ocultar"
+            type="button"
+          >
             <mat-icon>{{ocultar ? 'visibility_off' : 'visibility'}}</mat-icon>
           </button>
           <mat-error class="error-hint" *ngIf="tieneError('password')">
@@ -35,9 +41,18 @@
           </mat-error>
         </mat-form-field>
 
-        <button mat-raised-button color="primary">
-          Acceder
-          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        <button
+          mat-flat-button
+          color="primary"
+          class="mt-2"
+          type="submit"
+          [disabled]="cargando"
+        >
+          {{ cargando ? '' : 'Ingresar' }}
+          <mat-icon iconPositionEnd *ngIf="!cargando">login</mat-icon>
+          <mat-icon iconPositionEnd *ngIf="cargando">
+            <mat-spinner [diameter]="18" ></mat-spinner>
+          </mat-icon>
         </button>
       </form>
     </div>

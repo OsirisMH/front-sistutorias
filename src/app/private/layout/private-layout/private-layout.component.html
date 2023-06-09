@@ -7,7 +7,7 @@
     <div class="brand flex justify-between items-center">
       <div class="logo flex items-center gap-2" id="logo">
         <img src="assets/images/FIC.png" alt="" width="32px" height="32px">
-        <span class="text-base font-bold tracking-wider uppercase logo-text">SYSTutorias</span>
+        <span class="text-base font-[500] tracking-wider uppercase logo-text">SYSTutorias</span>
       </div>
 
       <button id="btnMenu" mat-icon-button aria-label="boton de menu" (click)="colapsarMenu()">
@@ -30,8 +30,8 @@
             <a
               mat-button
               routerLink="/admon/inicio"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] text-blue-900"
             >
               <mat-icon>dashboard</mat-icon>
               <span>Inicio</span>
@@ -43,8 +43,8 @@
             <a
               mat-button
               routerLink="/admon/mapa"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>layers</mat-icon>
               <span>Mapa</span>
@@ -66,8 +66,8 @@
             <a
               mat-button
               routerLink="/admon/actividades/asesorias"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>cast_for_education</mat-icon>
               <span>Asesorías</span>
@@ -79,8 +79,8 @@
             <a
               mat-button
               routerLink="/admon/actividades/pendientes"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>checklist</mat-icon>
               <span>Pendientes</span>
@@ -101,9 +101,9 @@
           <div class="menu-item flex w-full">
             <a
               mat-button
-              routerLink="/admon/catalogos/asesorias"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              routerLink="/admon/catalogos/usuarios"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>account_circle</mat-icon>
               <span>Usuarios</span>
@@ -115,8 +115,8 @@
             <a
               mat-button
               routerLink="/admon/catalogos/asesores"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>badge</mat-icon>
               <span>Asesores</span>
@@ -128,8 +128,8 @@
             <a
               mat-button
               routerLink="/admon/catalogos/maestros"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>supervisor_account</mat-icon>
               <span>Maestros</span>
@@ -141,8 +141,8 @@
             <a
               mat-button
               routerLink="/admon/catalogos/alumnos"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>school</mat-icon>
               <span>Alumnos</span>
@@ -154,8 +154,8 @@
             <a
               mat-button
               routerLink="/admon/catalogos/materias"
-              class="w-full no-underline gap-2 flex text-[14px]"
-              routerLinkActive="active bg-blue-100 font-bold !text-blue-900"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>auto_stories</mat-icon>
               <span>Materias</span>
@@ -187,7 +187,7 @@
         <mat-icon class="text-neutral-600 mr-0">notifications</mat-icon>
       </button>
 
-      <button mat-icon-button>
+      <button mat-icon-button (click)="cerrarSesion()">
         <img src="assets/images/FIC.png" alt="" width="40px" height="40px" class="rounded-full aspect-square min-w-fit">
       </button>
     </header>

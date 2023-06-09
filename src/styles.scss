@@ -2,16 +2,119 @@
 
 @include mat.core();
 
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+$danger-palette: (
+ 50: #ffebf1,
+ 100: #ffcdd8,
+ 200: #f999a3,
+ 300: #f46f7e,
+ 400: #ff475e,
+ 500: #ff2844,
+ 600: #fb1c43,
+ 700: #e8083c,
+ 800: #db0034,
+ 900: #cd0027,
+ contrast: (
+   50: rgba(black, 0.87),
+   100: rgba(black, 0.87),
+   200: rgba(black, 0.87),
+   300: rgba(black, 0.87),
+   400: rgba(black, 0.87),
+   500: rgba(black, 0.87),
+   600: white,
+   700: white,
+   800: white,
+   900: white,
+ )
+);
+
+$primary-own-palette: (
+  50: #e7ebf5,
+  100: #c3cbe6,
+  200: #9caad5,
+  300: #7589c3,
+  400: #576fb7,
+  500: #3656ac,
+  600: #304ea2,
+  700: #264596,
+  800: #1e3b8a,
+  900: #102a74,
+ contrast: (
+   50: rgba(black, 0.87),
+   100: rgba(black, 0.87),
+   200: rgba(black, 0.87),
+   300: rgba(black, 0.87),
+   400: white,
+   500: white,
+   600: white,
+   700: white,
+   800: white,
+   900: white,
+ )
+);
+
+$accent-own-palette: (
+  50: #e1f6fd,
+  100: #b4e7fa,
+  200: #84d7f7,
+  300: #55c7f4,
+  400: #32baf3,
+  500: #14aef1,
+  600: #0fa0e2,
+  700: #078dcf,
+  800: #067cbb,
+  900: #005c99,
+ contrast: (
+   50: rgba(black, 0.87),
+   100: rgba(black, 0.87),
+   200: rgba(black, 0.87),
+   300: rgba(black, 0.87),
+   400: rgba(black, 0.87),
+   500: rgba(black, 0.87),
+   600: rgba(black, 0.87),
+   700: rgba(black, 0.87),
+   800: rgba(black, 0.87),
+   900: white,
+ )
+);
+
+
+$my-typography: mat.define-typography-config(
+  // $headline-1: mat.define-typography-level(),
+  // $headline-2: mat.define-typography-level(),
+  // $headline-3: mat.define-typography-level(),
+  // $headline-4: mat.define-typography-level(),
+  // $headline-5: mat.define-typography-level(),
+  // $headline-6: mat.define-typography-level(),
+  // $subtitle-1: mat.define-typography-level(),
+  // $subtitle-2: mat.define-typography-level(),
+  $body-1: mat.define-typography-level(
+    $font-size: 14px,
+    $font-weight: normal,
+  ),
+  // $body-2: mat.define-typography-level(),
+  $caption: mat.define-typography-level(
+    $font-size: 13px,
+    $line-height: 1,
+    $font-weight: normal,
+  ),
+  $button: mat.define-typography-level(
+    $font-size: 13px,
+  ),
+  // $overline: mat.define-typography-level(),
+);
+
 
 $light-theme: mat.define-light-theme((
   color: (
-    primary: mat.define-palette(mat.$indigo-palette),
-    accent: mat.define-palette(mat.$amber-palette, A200, A100, A400),
-    warn: mat.define-palette(mat.$red-palette),
+    primary: mat.define-palette($primary-own-palette),
+    accent: mat.define-palette(mat.$blue-palette),
+    warn: mat.define-palette($danger-palette),
   ),
+  typography: $my-typography,
   density: 0,
 ));
-
 
 @include mat.all-component-themes($light-theme);
 
@@ -27,8 +130,8 @@ $light-theme: mat.define-light-theme((
 }
 
 body {
+  font-family: 'Roboto', sans-serif;
   background-color: rgb(243, 244, 249);
-  font-family: var(--font-family);
 
   padding: 0;
   margin: 0;
@@ -36,4 +139,4 @@ body {
   box-sizing: border-box;
 }
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; }

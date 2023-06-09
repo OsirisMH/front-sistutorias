@@ -1,0 +1,5 @@
+export enum AuthEstatus {
+  NO_AUTENTICADO = 'NO_AUTENTICADO',
+  AUTENTICADO = 'AUTENTICADO',
+  VALIDANDO = 'VALIDANDO',
+}

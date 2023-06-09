@@ -11,7 +11,7 @@ interface Link {
 })
 export class HeaderLayoutComponent {
   public links: Link[] = [
-    { label: 'Inicio', path: '/inicio' },
+    { label: 'Inicio', path: '' },
     { label: '¿Necesitas asesorías?', path: '/necesitas-asesorias' },
     { label: '¿Quieres ser asesor?', path: '/quieres-ser-asesor' },
     { label: '¿Quiénes somos?', path: '/quienes-somos' },

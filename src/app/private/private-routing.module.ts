@@ -1,17 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PrivateLayoutComponent } from './layout/private-layout/private-layout.component';
-import { InicioComponent } from './page/inicio/inicio.component';
 
 const routes: Routes = [
   {
     path: '',
     component: PrivateLayoutComponent,
     children: [
-      { path: 'inicio', component: InicioComponent },
-      // { path: 'dashboard', component: HomePageComponent },
-      // { path: 'catalogos', component: HomePageComponent },
-      // { path: '**', redirectTo: 'inicio' }
+      { path: 'actividades', loadChildren: () => import('./modules/actividades/actividades.module').then(m => m.ActividadesModule) },
+      { path: 'catalogos', loadChildren: () => import('./modules/catalogos/catalogos.module').then(m => m.CatalogosModule) },
+      { path: '', loadChildren: () => import('./modules/dashboard/dashboard.module').then(m => m.DashboardModule) },
+      { path: '**', redirectTo: 'inicio' },
     ],
   }
 ];

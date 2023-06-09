@@ -6,6 +6,7 @@
       *ngFor="let link of links"
       [routerLink]="link.path"
       routerLinkActive #rla="routerLinkActive"
+      [routerLinkActiveOptions]="{exact: true}"
       class="text-white text-sm font-medium list-none"
       [active]="rla.isActive"
     >

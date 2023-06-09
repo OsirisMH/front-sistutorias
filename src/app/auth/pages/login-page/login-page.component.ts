@@ -1,7 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { FormBuilder, FormControl, FormGroupDirective, NgForm, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormGroupDirective, NgForm, Validators } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { Router } from '@angular/router';
+import {
+  MatSnackBar,
+  MatSnackBarHorizontalPosition,
+  MatSnackBarVerticalPosition,
+} from '@angular/material/snack-bar';
 
 import { AuthService } from '../../services/auth.service';
 
@@ -18,16 +23,24 @@ export class MyErrorStateMatcher implements ErrorStateMatcher {
   styleUrls: ['./login-page.component.scss'],
 })
 export class LoginPageComponent {
-  private fb = inject( FormBuilder );
-  private router = inject( Router );
+  private fb          = inject( FormBuilder );
+  private router      = inject( Router );
   private authService = inject( AuthService );
+  private snackBar    = inject( MatSnackBar );
 
+  public horizontalPosition: MatSnackBarHorizontalPosition = 'start';
+  public verticalPosition: MatSnackBarVerticalPosition = 'bottom';
   public matcher = new MyErrorStateMatcher();
   public ocultar = true;
   public error = false;
+  public cargando = false;
 
-  public miFormulario = this.fb.group({
-    email: ['', [ Validators.required ]],
+  get tipoInputPassword() {
+    return this.ocultar ? 'password' : 'text';
+  }
+
+  public miFormulario: FormGroup = this.fb.group({
+    usuario: ['', [ Validators.required ]],
     password: ['', [ Validators.required ]],
   });
 
@@ -40,7 +53,6 @@ export class LoginPageComponent {
 
   obtenerMensajeError( campo: string ): string {
     const { required } = this.miFormulario.get( campo )?.errors!;
-    
     if ( required ) return 'El correo es obligatorio';
 
     return '';
@@ -52,14 +64,28 @@ export class LoginPageComponent {
       return;
     }
 
-    this.authService.iniciarSesion( this.miFormulario.value.email!, this.miFormulario.value.password! )
-      .subscribe((resp: any) => {
-        if ( resp.ok === true ) {
-          console.log( 'Inició sesión' );
+    this.cargando = true;
+    const { usuario, password } = this.miFormulario.value;
+
+    this.authService.iniciarSesion(usuario, password)
+      .subscribe({
+        next: () => {
           this.router.navigateByUrl( '/admon/inicio' );
-        } else {
-          this.error = true;
-        }
+          this.cargando = false;
+        },
+        error: (error) => {
+          this.snackBar.open(error, 'Cerrar', {
+            duration: 3000,
+            horizontalPosition: this.horizontalPosition,
+            verticalPosition: this.verticalPosition,
+            panelClass: ['custom-snackbar']
+          });
+          this.cargando = false;
+
+          this.miFormulario.setErrors({
+            invalidLogin: true
+          });
+        },
       });
   }
 }
