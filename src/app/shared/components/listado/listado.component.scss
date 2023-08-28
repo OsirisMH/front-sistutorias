@@ -1,0 +1,24 @@
+tbody.disabled {
+  opacity: 0.5; /* Atenua el contenido del tbody */
+  pointer-events: none; /* Desactiva todos los eventos de clic */
+  cursor: not-allowed; /* Cambia el cursor a una forma "prohibida" */
+}
+
+.expandible-input {
+  ::ng-deep .mdc-text-field {
+    width: 35ch;
+    transition: width 250ms ease-in-out;
+  }
+}
+
+.expandible-input.mat-focused {
+  ::ng-deep .mdc-text-field {
+    width: 45ch;
+  }
+}
+
+.expanded {
+  ::ng-deep .mdc-text-field {
+    width: 45ch;
+  }
+}

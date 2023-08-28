@@ -1,0 +1,132 @@
+<div class="bg-white w-full p-10 h-full rounded">
+
+  <div class="encabezados" [ngClass]="routeAnimationsElements">
+    <h1 class="text-[1.125rem] text-blue-900">{{ title }}</h1>
+    <p class="mt-2 text-sm font-normal text-neutral-600">{{ tableDescription }}</p>
+    <div class="w-full h-[1px] bg-neutral-200 my-8"></div>
+  </div>
+
+  <div class="acciones flex justify-between items-center" [ngClass]="routeAnimationsElements">
+    <mat-form-field appearance="outline" class="expandible-input" [ngClass]="{'disabled': loading, 'expanded': txtBusqueda.value}">
+      <input
+        matInput
+        class="text-ellipsis overflow-hidden"
+        [placeholder]="inputPlaceholder"
+        [formControl]="txtBusqueda"
+        (keyup.enter)="search()"
+      >
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <div>
+      <button mat-icon-button aria-label="Imprimir usuarios">
+        <mat-icon>print</mat-icon>
+      </button>
+      <button mat-icon-button aria-label="Ordenar usuarios">
+        <mat-icon>sort</mat-icon>
+      </button>
+      <button color="primary" mat-mini-fab aria-label="Agregar usuario" class="ml-1" (click)="add()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-col" [ngClass]="routeAnimationsElements">
+    <div class="my-2 overflow-x-auto sm:-max-6 lg:-mx-8">
+      <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+        <div class="overflow-hidden sm:rounded-lg">
+          <table class="table-auto min-w-full border-collapse border border-gray-200">
+            <thead class="bg-slate-100">
+              <tr>
+                <th *ngFor="let column of columns" scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider border border-gray-200">
+                  {{ column.label }}
+                </th>
+
+                <!-- Actions -->
+                <th scope="col" class="relative px-2 py-3 border border-gray-200">
+                  <span class="sr-only">Acciones</span>
+                </th>
+              </tr>
+              <tr><th colspan="100%"><mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar></th></tr>
+            </thead>
+
+            <!-- Data table -->
+            <tbody *ngIf="data.rows.length > 0" [ngClass]="{'disabled': loading}" class="text-sm">
+              <tr *ngFor="let element of data.rows" class="last:border-b-0 border-0 border-b border-solid border-gray-200">
+                <td *ngFor="let column of columns" class="px-6 py-2 whitespace-nowrap text-sm font-normal text-gray-500">
+                  <ng-container *ngIf="column.template; else defaultContent">
+                    <ng-template [ngTemplateOutlet]="column.template" [ngTemplateOutletContext]="{ $implicit: column.dataPipe ? column.dataPipe(element) : elementValue(column.key, element) }"></ng-template>
+                  </ng-container>
+                  <ng-template #defaultContent>{{ elementValue(column.key, element) }}</ng-template>
+                </td>
+
+                <!-- Avatar -->
+                <!-- <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 h-10 w-10">
+                            <img class="h-10 w-10 rounded-full" src="https://ui-avatars.com/api/?name=Sebas+Luna&background=random" alt="Some">
+                        </div>
+                        <div class="ml-4">
+                            <div class="text-sm font-medium text-gray-900">
+                                Sebastian Luna
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                email@email.com
+                            </div>
+                        </div>
+                    </div>
+                </td> -->
+
+                <!-- Double Text -->
+                <!-- <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">Co-founder</div>
+                    <div class="text-sm text-gray-500">Developer</div>
+                </td> -->
+
+                <!-- Chip -->
+                <!-- <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                </td> -->
+
+                <!-- Text -->
+                <!-- <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  Admin
+                </td> -->
+
+                <!-- Action -->
+                <td class="text-right w-[100px]">
+                  <button color="primary" mat-icon-button aria-label="Editar" (click)="edit(element[idKey])">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button color="primary" mat-icon-button aria-label="Eliminar" (click)="delete(element[idKey])">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+
+            <!-- Empty table -->
+            <tbody *ngIf="data.rows.length === 0 && !loading" [ngClass]="{'disabled': loading}" class="text-sm">
+              <tr>
+                <td class="px-6 py-5 whitespace-nowrap text-center text-sm font-medium" colspan="100%">
+                  <span class="text-gray-700">No se encontraron resultados</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+        <mat-paginator
+          [disabled]="loading"
+          [showFirstLastButtons]="true"
+          (page)="pageChange($event)"
+          [length]="data.count"
+          [pageSize]="5"
+          [pageSizeOptions]="[5, 10, 25]"
+          aria-label="Seleccione la página del listado">
+        </mat-paginator>
+      </div>
+    </div>
+  </div>
+
+</div>

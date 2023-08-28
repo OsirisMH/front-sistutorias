@@ -124,8 +124,6 @@ $sidebar-width-collapsed: 86px;
 }
 
 .cuerpo {
-  padding-left: 3rem;
-  padding-right: 3rem;
   transition: all 0.3s ease 0s;
   width: calc(100% - $sidebar-width);
   margin-left: $sidebar-width;
@@ -309,9 +307,6 @@ $sidebar-width-collapsed: 86px;
   .cuerpo {
     width: 100%;
     margin-left: 0;
-
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
   }
 
   .collapsed + .cuerpo {

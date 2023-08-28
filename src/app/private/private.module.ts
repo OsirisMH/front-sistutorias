@@ -30,6 +30,6 @@ import { InicioComponent } from './modules/dashboard/pages/inicio/inicio.compone
     SharedModule,
     NgxSpinnerModule.forRoot({ type: 'ball-scale-multiple' })
   ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class PrivateModule { }

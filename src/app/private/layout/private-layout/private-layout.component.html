@@ -17,11 +17,11 @@
 
     <!-- Menu -->
     <div class="menu-container">
-      
+
       <div class="wrapper p-2">
         <!-- Sección Dashboard-->
         <div class="seccion flex flex-col gap-1 my-4">
-          
+
           <!-- Titulo de la sección -->
           <h5 class="text-slate-800 tracking-wider mb-4">Dashboard</h5>
 
@@ -57,7 +57,7 @@
 
         <!-- Sección Actividades -->
         <div class="seccion flex flex-col gap-1 my-4">
-          
+
           <!-- Titulo de la sección -->
           <h5 class="text-slate-800 tracking-wider mb-4">Actividades</h5>
 
@@ -93,7 +93,7 @@
 
         <!-- Sección Catálogos -->
         <div class="seccion flex flex-col gap-1 my-4">
-          
+
           <!-- Titulo de la sección -->
           <h5 class="text-slate-800 tracking-wider mb-4">Catálogos</h5>
 
@@ -172,10 +172,17 @@
 <main class="cuerpo bg-slate-100">
   <div class="overlay" (click)="colapsarMenu()"></div>
   <div class="contenedor">
-    <header class="appbar flex flex-row gap-2">
+    <header class="appbar flex flex-row gap-2 backdrop-blur-sm px-4 lg:px-10 bg-white/30">
       <button mat-icon-button (click)="colapsarMenu()" class="menu-button">
         <mat-icon class="text-neutral-600 mr-0">menu</mat-icon>
       </button>
+
+      <div class="flex justify-center items-center text-lg font-extrabold">
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500">
+          {{ fecha }}
+          <!-- 12:14 PM -->
+        </span>
+      </div>
 
       <div class="flex-1"></div>
 
@@ -191,6 +198,8 @@
         <img src="assets/images/FIC.png" alt="" width="40px" height="40px" class="rounded-full aspect-square min-w-fit">
       </button>
     </header>
-    <router-outlet class="contenido"></router-outlet>
+    <div class="px-2 py-2 lg:px-8 lg:py-3"  [@fadeAnimation]="animationValue">
+      <router-outlet class="contenido" #myOutlet="outlet"></router-outlet>
+    </div>
   </div>
 </main>

@@ -79,7 +79,6 @@ $accent-own-palette: (
  )
 );
 
-
 $my-typography: mat.define-typography-config(
   // $headline-1: mat.define-typography-level(),
   // $headline-2: mat.define-typography-level(),
@@ -90,17 +89,17 @@ $my-typography: mat.define-typography-config(
   // $subtitle-1: mat.define-typography-level(),
   // $subtitle-2: mat.define-typography-level(),
   $body-1: mat.define-typography-level(
-    $font-size: 14px,
+    $font-size: 15px,
     $font-weight: normal,
   ),
   // $body-2: mat.define-typography-level(),
   $caption: mat.define-typography-level(
-    $font-size: 13px,
+    $font-size: 14px,
     $line-height: 1,
     $font-weight: normal,
   ),
   $button: mat.define-typography-level(
-    $font-size: 13px,
+    $font-size: 15px,
   ),
   // $overline: mat.define-typography-level(),
 );

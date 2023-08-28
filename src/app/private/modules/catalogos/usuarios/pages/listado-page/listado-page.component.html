@@ -1,0 +1,20 @@
+<ng-template #avatarTemplate let-user>
+  <app-avatar [name]="user.username" [email]="user.email" [image]="user.profilePicture"></app-avatar>
+</ng-template>
+
+<ng-template #estatusTemplate let-estatus>
+  <app-estatus [estatus]="estatus"></app-estatus>
+</ng-template>
+
+<ng-template #rolTemplate let-rol>
+  <app-detail-cell [label]="rol.nombre" [detail]="rol.tipo"></app-detail-cell>
+</ng-template>
+
+<app-listado
+  [data]="usuarios"
+  [columns]="headers"
+  (onPageChange)="changePage($event)"
+  (handleSearch)="searchUser($event)"
+  (handleAdd)="addUser()"
+  (handleUpdate)="updateUser($event)"
+></app-listado>
