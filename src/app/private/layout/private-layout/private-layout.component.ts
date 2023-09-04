@@ -27,6 +27,10 @@ export class PrivateLayoutComponent implements OnDestroy, OnInit {
     return this.myOutlet?.isActivated ? this.myOutlet.activatedRoute : '';
   }
 
+  get imagen() {
+    return this.authService.usuarioActual()?.fotoUrl || 'assets/images/FIC.png';
+  }
+
   constructor() {
     this.relojSub = timer(0, 1000).subscribe(() => {
       const fechaTexto: string[] = new Date().toLocaleDateString('es-ES', { weekday:"long", year:"numeric", month:"long", day:"numeric", hour:"numeric", minute:"numeric", second:"numeric"}).split(',');

@@ -6,7 +6,7 @@
     <!-- Brand -->
     <div class="brand flex justify-between items-center">
       <div class="logo flex items-center gap-2" id="logo">
-        <img src="assets/images/FIC.png" alt="" width="32px" height="32px">
+        <img src="assets/images/FIC.png" alt="SYSTutorias" width="32px" height="32px">
         <span class="text-base font-[500] tracking-wider uppercase logo-text">SYSTutorias</span>
       </div>
 
@@ -195,7 +195,7 @@
       </button>
 
       <button mat-icon-button (click)="cerrarSesion()">
-        <img src="assets/images/FIC.png" alt="" width="40px" height="40px" class="rounded-full aspect-square min-w-fit">
+        <img [src]="imagen" alt="Usuario" width="40px" height="40px" class="rounded-full aspect-square min-w-fit">
       </button>
     </header>
     <div class="px-2 py-2 lg:px-8 lg:py-3"  [@fadeAnimation]="animationValue">

@@ -10,5 +10,7 @@ export interface BaseUsuarioResponseInterface {
   ok: boolean;
 };
 
-export type PostUsuarioInterface = Omit<FormUsuarioInterface, "confirmarPassword">;
+export interface PostUsuarioInterface extends Omit< FormUsuarioInterface, "confirmarPassword"> {
+  imagen: File | null;
+};
 

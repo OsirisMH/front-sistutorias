@@ -4,4 +4,5 @@ export interface Usuario {
   perfilId:        number;
   alumnoAsesorId:  null | number;
   maestroAsesorId: null | number;
+  fotoUrl:         null | string;
 }

@@ -19,6 +19,7 @@ import { ListadoComponent } from './components/listado/listado.component';
 import { AvatarComponent } from './components/avatar/avatar.component';
 import { EstatusComponent } from './components/estatus/estatus.component';
 import { DetailCellComponent } from './components/detail-cell/detail-cell.component';
+import { FormImageComponent } from './components/form-image/form-image.component';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { DetailCellComponent } from './components/detail-cell/detail-cell.compon
     EstatusComponent,
     LogoComponent,
     ListadoComponent,
+    FormImageComponent,
   ],
   imports: [
     CommonModule,
@@ -56,6 +58,7 @@ import { DetailCellComponent } from './components/detail-cell/detail-cell.compon
     MatTableModule,
     ReactiveFormsModule,
     MatChipsModule,
+    FormImageComponent,
   ],
   providers: [],
 })

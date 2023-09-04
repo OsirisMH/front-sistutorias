@@ -26,6 +26,7 @@ export class FormPageComponent implements OnInit {
     confirmarPassword: ['', [Validators.required]],
     perfilId: ['', [Validators.required]],
     habilitado: [1, [Validators.required]],
+    imagen: [null],
   }, {
     validators: [
       this._validarPasswords('password', 'confirmarPassword'),
@@ -99,6 +100,10 @@ export class FormPageComponent implements OnInit {
       message = 'Las contraseñas no coinciden.';
     }
     return message;
+  }
+
+  public changeImage(imagen: File | null) {
+    this.formulario.get('imagen')?.setValue(imagen);
   }
 
   public regresar() { this.location.back(); }

@@ -65,6 +65,7 @@ export class LoginPageComponent {
     }
 
     this.cargando = true;
+    this.miFormulario.disable();
     const { usuario, password } = this.miFormulario.value;
 
     this.authService.iniciarSesion(usuario, password)
@@ -72,6 +73,7 @@ export class LoginPageComponent {
         next: () => {
           this.router.navigateByUrl( '/admon/inicio' );
           this.cargando = false;
+          this.miFormulario.enable();
         },
         error: (error) => {
           this.snackBar.open(error, 'Cerrar', {
@@ -81,10 +83,7 @@ export class LoginPageComponent {
             panelClass: ['custom-snackbar']
           });
           this.cargando = false;
-
-          this.miFormulario.setErrors({
-            invalidLogin: true
-          });
+          this.miFormulario.enable();
         },
       });
   }
