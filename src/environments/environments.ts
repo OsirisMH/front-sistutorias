@@ -1,4 +1,4 @@
 export const environments = {
   production: false,
-  baseURL: 'http://localhost:5001/api/v1'
+  baseURL: 'https://https://tutorias-api-ayd2-dev.fl0.io/api/v1'
 }
