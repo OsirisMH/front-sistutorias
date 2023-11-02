@@ -1,65 +1,122 @@
-<form [formGroup]="formulario" (ngSubmit)="guardar()" class="bg-white w-full p-10 h-full rounded">
-
-  <div class="encabezados">
+<form [formGroup]="formulario" (ngSubmit)="guardar()" class="bg-white w-full p-10 h-full rounded shadow-sm">
+  <!-- Titulo -->
+  <div>
     <div class="flex gap-1">
-      <h1 class="text-[1.125rem] text-neutral-800 flex-1">Nuevo Usuario</h1>
-      <button mat-stroked-button aria-label="regresar" color="primary" class="ml-1" type="button" (click)="regresar()">Regresar</button>
-      <button mat-flat-button aria-label="guardar" color="primary" class="ml-1" type="submit">Guardar</button>
+      <h1 class="text-[1.2rem] text-blue-900 flex-1">Nuevo Usuario</h1>
+      <button mat-stroked-button aria-label="regresar" color="primary" class="ml-1 text-sm" type="button" (click)="regresar()">Regresar</button>
+      <button mat-flat-button aria-label="guardar" color="primary" class="ml-1 text-sm" type="submit">Guardar</button>
     </div>
     <div class="w-full h-[1px] bg-neutral-200 my-8"></div>
   </div>
 
-  <div class="flex">
+  <!-- Formulario -->
+  <div class="grid grid-cols-1 md:grid-cols-11 gap-5">
     <!-- Foto -->
-    <div class="flex-[0.8] flex flex-col gap-5 px-4">
-      <h2 class="text-[1rem] text-neutral-800 font-normal">Foto de perfil</h2>
-      <app-form-image (onImageChange)="changeImage($event)"></app-form-image>
+    <div class="flex flex-col gap-5 md:col-span-3">
+      <h2 class="text-[1rem] text-neutral-800 font-normal mb-6">Foto de perfil</h2>
+      <app-form-image [src]="fotoSrc" (onImageChange)="changeImage($event)"></app-form-image>
     </div>
 
     <!-- Formulario -->
-    <div class="flex-1 flex flex-col px-4 gap-1">
-      <h2 class="text-[1rem] text-neutral-800 font-normal mb-4">Datos de usuario</h2>
+    <div class="flex flex-col gap-3 md:col-span-4">
+      <h2 class="text-[1rem] text-neutral-800 font-normal">Datos del usuario</h2>
       <!-- Username -->
-      <mat-form-field appearance="outline" class="w-full" [ngClass]="{ 'mb-4': hasError('username') }">
+      <mat-form-field appearance="fill" class="w-full dense-1">
         <mat-label>Nombre de usuario</mat-label>
-        <input formControlName="username" autocomplete="username" matInput required>
-        <mat-error>{{ getErrorMessage('username') }}</mat-error>
+        <input formControlName="username" autocomplete="username" matInput>
+        <mat-error class="text-xs text-end">{{ getErrorMessage('username', 'nombre de usuario') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Correo -->
+      <mat-form-field appearance="fill" class="w-full dense-1">
+        <mat-label>Correo electrónico</mat-label>
+        <input formControlName="correoElectronico" autocomplete="email" matInput>
+        <mat-error class="text-xs text-end">{{ getErrorMessage('correoElectronico', 'correo electrónico') }}</mat-error>
       </mat-form-field>
 
       <!-- Password -->
-      <mat-form-field appearance="outline" class="w-full" [ngClass]="{ 'mb-4': hasError('password') }">
+      <mat-form-field appearance="fill" class="w-full dense-1">
         <mat-label>Contraseña</mat-label>
-        <input formControlName="password" matInput required type="password" autocomplete="new-password">
-        <mat-error>{{ getErrorMessage('password') }}</mat-error>
+        <input formControlName="password" matInput type="password" autocomplete="new-password">
+        <mat-error class="text-xs text-end">{{ getErrorMessage('password', 'campo') }}</mat-error>
       </mat-form-field>
 
       <!-- Confirmar Password -->
-      <mat-form-field appearance="outline" class="w-full" [ngClass]="{ 'mb-4': hasError('confirmarPassword') }">
+      <mat-form-field appearance="fill" class="w-full dense-1">
         <mat-label>Confirmar contraseña</mat-label>
         <input formControlName="confirmarPassword" matInput required type="password" autocomplete="new-password">
-        <mat-error>{{ getErrorMessage('confirmarPassword') }}</mat-error>
-      </mat-form-field>
-
-      <!-- PefilId -->
-      <mat-form-field appearance="outline" class="w-full" [ngClass]="{ 'mb-4': hasError('perfilId') }">
-        <mat-label>Perfil</mat-label>
-        <mat-select formControlName="perfilId" required>
-          <mat-option [value]="1">Administrador</mat-option>
-          <mat-option [value]="2">Brigadista</mat-option>
-          <mat-option [value]="3">Tutor</mat-option>
-        </mat-select>
-        <mat-error>{{ getErrorMessage('perfilId') }}</mat-error>
+        <mat-error class="text-xs text-end">{{ getErrorMessage('confirmarPassword') }}</mat-error>
       </mat-form-field>
 
       <!-- Estatus -->
-      <mat-form-field appearance="outline" class="w-full" [ngClass]="{ 'mb-4': hasError('habilitado') }">
+      <mat-form-field appearance="fill" class="w-full dense-1">
         <mat-label>Estatus</mat-label>
         <mat-select formControlName="habilitado" required>
           <mat-option [value]="1">Habilitado</mat-option>
           <mat-option [value]="0">Deshabilitado</mat-option>
         </mat-select>
-        <mat-error>{{ getErrorMessage('habilitado') }}</mat-error>
+        <mat-error class="text-xs text-end">{{ getErrorMessage('habilitado', 'estatus') }}</mat-error>
       </mat-form-field>
+    </div>
+
+    <!-- Vinculación Asesor / Tutor -->
+    <div class="flex flex-col gap-3 md:col-span-4">
+      <h2 class="text-[1rem] text-neutral-800 font-normal">Roles</h2>
+      <!-- Rol ID -->
+      <mat-form-field appearance="fill" class="w-full dense-1">
+        <mat-label>Rol</mat-label>
+        <mat-select formControlName="rolId" required>
+          <mat-option [value]="1">Administrador</mat-option>
+          <mat-option [value]="2">Asesor</mat-option>
+          <mat-option [value]="3">Tutor</mat-option>
+          <mat-option [value]="4">Brigadista</mat-option>
+          <mat-option [value]="5">Lector</mat-option>
+        </mat-select>
+        <mat-error class="text-xs text-end">{{ getErrorMessage('rolId', 'rol') }}</mat-error>
+      </mat-form-field>
+
+      <!-- Alumno -->
+      <mat-form-field *ngIf="rol === 2 || rol === 4" appearance="fill" class="w-full dense-1">
+        <mat-label>Alumnos</mat-label>
+        <input
+          type="text"
+          matInput
+          [formControl]="buscarAlumnoInput"
+          [matAutocomplete]="auto"
+        >
+        <mat-autocomplete autoActiveFirstOption
+          #auto="matAutocomplete"
+          (optionSelected)="onSeleccionarAlumno($event)"
+        >
+          <mat-option *ngFor="let alumno of alumnos" [value]="alumno">
+            {{ alumno.numeroCuenta + ' - ' + alumno.nombre + ' ' + alumno.apellido }}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+      <!-- Maestro -->
+      <!-- <mat-form-field *ngIf="rol === 3" appearance="fill" class="w-full dense-1">
+        <mat-label>Maestros</mat-label>
+        <input type="text"
+          placeholder="Selecciona un maestro"
+          aria-label="Maestro"
+          matInput
+          formControlName="maestroId"
+          [matAutocomplete]="auto"
+        >
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFunctionMaestro">
+          <mat-option *ngFor="let maestro of maestrosFiltrados | async" [value]="maestro.id">
+            {{ maestro.nombre + ' ' + maestro.apellido }}
+          </mat-option>
+        </mat-autocomplete>
+        <mat-error class="text-xs text-end">{{ getErrorMessage('maestroId', 'maestro') }}</mat-error>
+      </mat-form-field> -->
+<!--
+      <pre class="text-xs text-neutral-500">
+        <code>
+          {{ formulario.value | json }}
+        </code>
+      </pre> -->
     </div>
   </div>
 </form>

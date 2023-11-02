@@ -1,6 +1,14 @@
+<ng-template #estatusTemplate let-estatus>
+  <app-estatus [estatus]="estatus"></app-estatus>
+</ng-template>
+
 <app-listado
   title="Listado de alumnos"
   tableDescription="Aquí puedes visualizar todos los alumnos registrados en el sistema y realizar acciones como editar o eliminar."
-  [data]="usuarios"
+  [data]="alumnos"
   [columns]="cabeceros"
+  (handleAdd)="agregarAlumno()"
+  (handleDelete)="eliminar($event)"
+  (handleSearch)="buscar($event)"
+  (onPageChange)="cambiarPagina($event)"
 ></app-listado>

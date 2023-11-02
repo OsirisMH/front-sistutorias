@@ -1,8 +1,27 @@
 @use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
 @include mat.core();
 
-@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+.dense-1 {
+  @include mat.all-component-densities(-1);
+}
+
+.dense-2 {
+  @include mat.all-component-densities(-2);
+}
+
+.snackbar-success {
+  --mdc-snackbar-container-color: #0da36a !important;
+  --mdc-snackbar-supporting-text-color: #fff !important;
+  --mat-snack-bar-button-color: #102a74  !important;
+}
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #e8083c !important;
+  --mdc-snackbar-supporting-text-color: #fff !important;
+  --mat-snack-bar-button-color: #102a74  !important;
+}
 
 $danger-palette: (
  50: #ffebf1,
@@ -79,31 +98,7 @@ $accent-own-palette: (
  )
 );
 
-$my-typography: mat.define-typography-config(
-  // $headline-1: mat.define-typography-level(),
-  // $headline-2: mat.define-typography-level(),
-  // $headline-3: mat.define-typography-level(),
-  // $headline-4: mat.define-typography-level(),
-  // $headline-5: mat.define-typography-level(),
-  // $headline-6: mat.define-typography-level(),
-  // $subtitle-1: mat.define-typography-level(),
-  // $subtitle-2: mat.define-typography-level(),
-  $body-1: mat.define-typography-level(
-    $font-size: 15px,
-    $font-weight: normal,
-  ),
-  // $body-2: mat.define-typography-level(),
-  $caption: mat.define-typography-level(
-    $font-size: 14px,
-    $line-height: 1,
-    $font-weight: normal,
-  ),
-  $button: mat.define-typography-level(
-    $font-size: 15px,
-  ),
-  // $overline: mat.define-typography-level(),
-);
-
+$my-typography: mat.define-typography-config();
 
 $light-theme: mat.define-light-theme((
   color: (

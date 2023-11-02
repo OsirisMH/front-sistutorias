@@ -1,5 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
-import { ActivatedRoute, ChildrenOutletContexts, RouterOutlet } from '@angular/router';
+import { Component, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
+import { ChildrenOutletContexts, RouterOutlet } from '@angular/router';
 import { Subscription, timer } from 'rxjs';
 
 import { AuthService } from 'src/app/auth/services/auth.service';
@@ -28,7 +28,17 @@ export class PrivateLayoutComponent implements OnDestroy, OnInit {
   }
 
   get imagen() {
-    return this.authService.usuarioActual()?.fotoUrl || 'assets/images/FIC.png';
+    return this.authService.usuarioActual()?.foto || 'assets/images/FIC.png';
+  }
+
+  get nombreCompleto() {
+    const usuario = this.authService.usuarioActual();
+    if (!usuario) return '';
+
+    if (usuario.alumno) return `${usuario.alumno.nombre.split(' ')[0]} ${usuario.alumno.apellido.split(' ')[0]}`;
+    if (usuario.maestro) return 'Maestro';
+
+    return usuario.username;
   }
 
   constructor() {
@@ -49,7 +59,9 @@ export class PrivateLayoutComponent implements OnDestroy, OnInit {
 
   public colapsarMenu() {
     const sidebarElement = document.querySelector('aside');
+    const sidebarIcon = document.querySelector('.side-icon');
     sidebarElement?.classList.toggle('collapsed');
+    sidebarIcon?.classList.toggle('rotate-180');
   }
 
   public cerrarSesion() {

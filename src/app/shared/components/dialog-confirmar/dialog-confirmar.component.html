@@ -1,0 +1,10 @@
+<div class="min-w-[450px] max-w-[500px]">
+  <h3 mat-dialog-title class="border-0 border-t-4 border-solid border-red-500 text-[20px]">{{ data.titulo }}</h3>
+  <mat-dialog-content class="text-gray-600 tracking-normal text-[15px]">
+    <p>{{ data.descripcion }}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button  mat-button mat-dialog-close class="tracking-normal text-[14px]">Cancelar</button>
+    <button mat-flat-button color="warn" [mat-dialog-close]="true" cdkFocusInitial class="tracking-normal text-[14px]">{{ data.labelBoton }}</button>
+  </mat-dialog-actions>
+</div>

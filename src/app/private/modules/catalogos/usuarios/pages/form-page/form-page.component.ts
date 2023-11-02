@@ -1,30 +1,35 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
-import {Observable} from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { Subscription, debounceTime, switchMap } from 'rxjs';
+import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 
 import { UsuariosService } from '../../service/usuarios.service';
+import { SnackBarService } from 'src/app/shared/services/snack-bar.service';
+
+import { Alumno } from '../../../alumnos/interface/listado-alumnos-response.interface';
 
 @Component({
   templateUrl: './form-page.component.html',
   styleUrls: ['./form-page.component.scss']
 })
-export class FormPageComponent implements OnInit {
+export class FormPageComponent implements OnInit, OnDestroy {
+  private activeRoute = inject(ActivatedRoute);
   private location = inject(Location);
   private fb = inject(FormBuilder);
+  private snackBar = inject(SnackBarService);
+
   private usuarioService = inject(UsuariosService);
-  private _alumnos: string[] = ['No aplica'];
-  private _maestros: string[] = ['No aplica'];
 
-  alumnosFiltrados: Observable<string[]> = new Observable<string[]>();
-  maestrosFiltrados: Observable<string[]> = new Observable<string[]>();
-
-  formulario: FormGroup = this.fb.group({
+  public formulario: FormGroup = this.fb.group({
     username: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(50)]],
+    correoElectronico:   ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(100)]],
     confirmarPassword: ['', [Validators.required]],
-    perfilId: ['', [Validators.required]],
+    rolId: ['', [Validators.required]],
+    alumnoId: ['', []],
+    maestroId: ['', []],
     habilitado: [1, [Validators.required]],
     imagen: [null],
   }, {
@@ -33,26 +38,43 @@ export class FormPageComponent implements OnInit {
     ],
   });
 
-  get existenAsesoresAlumnos(): boolean {
-    return this._alumnos.length > 0;
-  }
+  public alumnos: Alumno[] = [];
+  public alumnosSub: Subscription = new Subscription();
+  public buscarAlumnoInput = this.fb.control('');
+  public fotoSrc = '';
 
-  get existenAsesoresMaestros(): boolean {
-    return this._maestros.length > 0;
-  }
+  get rol() { return this.formulario.get('rolId')?.value; }
 
   ngOnInit() {
-    this.alumnosFiltrados = this.formulario.get('alumnoAsesorId')?.valueChanges
-      .pipe(
-        startWith(''),
-        map(value => this._filtrarAlumnos(value || '')),
-    )!;
+    this.activeRoute.params.subscribe(({ id }) => {
+      if (id) this._obtenerUsuarioPorId(id);
+    });
 
-    this.maestrosFiltrados = this.formulario.get('maestroAsesorId')?.valueChanges
+    this.alumnosSub = this.buscarAlumnoInput.valueChanges
       .pipe(
-        startWith(''),
-        map(value => this._filtrarMaestros(value || '')),
-    )!;
+        debounceTime(300),
+        switchMap((query) => this.usuarioService.obtenerSugerencias(query!))
+      ).subscribe(({ rows }) => {
+        this.alumnos = rows;
+      });
+  }
+
+  ngOnDestroy() {
+    this.alumnosSub.unsubscribe();
+  }
+
+  private _obtenerUsuarioPorId(id: number) {
+    this.usuarioService.obtenerUsuarioPorID(id)
+      .subscribe(({ username, correoElectronico, habilitado, rol, foto }) => {
+        this.formulario.patchValue({
+          username,
+          correoElectronico,
+          rolId: rol.id,
+          habilitado,
+        });
+
+        this.fotoSrc = foto || '';
+      });
   }
 
   private _validarPasswords(campo1: string, campo2: string) {
@@ -70,34 +92,26 @@ export class FormPageComponent implements OnInit {
     }
   }
 
-  private _filtrarAlumnos(value: string): string[] {
-    const valorAFiltrar = value.toLowerCase();
-    return this._alumnos.filter(alumno => alumno.toLowerCase().includes(valorAFiltrar));
-  }
-
-  private _filtrarMaestros(value: string): string[] {
-    const valorAFiltrar = value.toLowerCase();
-    return this._maestros.filter(maestro => maestro.toLowerCase().includes(valorAFiltrar));
-  }
-
   public hasError(field: string): boolean {
     return this.formulario.get(field)?.invalid && this.formulario.get(field)?.touched || false;
   }
 
-  public getErrorMessage(field: string): string {
+  public getErrorMessage(field: string, label: string = field): string {
     const errors = this.formulario.controls[field].errors;
     let message = '';
 
     if (!errors) return message;
 
     if (errors['required']) {
-      message = 'Este campo es requerido.';
+      message = `El ${label} es requerido.`;
     } else if (errors['minlength']) {
       message = `Este campo debe tener al menos ${errors['minlength'].requiredLength} caracteres.`;
     } else if (errors['maxlength']) {
       message = `Este campo debe tener máximo ${errors['maxlength'].requiredLength} caracteres.`;
     } else if (errors['noEsIgual']) {
       message = 'Las contraseñas no coinciden.';
+    } else if (errors['email']) {
+      message = 'El correo electrónico no es válido.';
     }
     return message;
   }
@@ -115,8 +129,17 @@ export class FormPageComponent implements OnInit {
     }
 
     this.usuarioService.crearUsuario(this.formulario.value)
-      .subscribe((response) => {
-        if (response.ok) this.location.back();
+      .subscribe(({ mensaje }) => {
+        this.location.back();
+        this.snackBar.success(mensaje!);
       });
+  }
+
+  public onSeleccionarAlumno(event: MatAutocompleteSelectedEvent) {
+    const alumno = event.option.value as Alumno;
+    this.formulario.get('alumnoId')?.setValue(alumno.id);
+
+    console.log(alumno);
+    this.buscarAlumnoInput.setValue(`${alumno.nombre} ${alumno.apellido}`);
   }
 }

@@ -1,16 +1,20 @@
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpHeaders, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 
+
 import { Observable, throwError } from 'rxjs';
 import { catchError, finalize } from 'rxjs/operators';
 
 import { LoadingService } from '../services/loading.service';
 
 import { environments } from 'src/environments/environments';
+import { SnackBarService } from '../../shared/services/snack-bar.service';
 
 @Injectable()
 export class TokenInterceptorService implements HttpInterceptor {
   private loadingService = inject(LoadingService);
+  private snackBar = inject(SnackBarService);
+
   private baseUrl: string;
 
   private get token(): string  {
@@ -34,13 +38,8 @@ export class TokenInterceptorService implements HttpInterceptor {
 
     return next.handle(reqClone)
       .pipe(
-        catchError(this.manejarError),
+        catchError((err: HttpErrorResponse) => throwError(() => this.snackBar.serverError(err.error.mensaje))),
         finalize(() => this.loadingService.hide())
       )
   }
-
-  manejarError(error: HttpErrorResponse){
-    return throwError(() => error);
-  }
-
 }

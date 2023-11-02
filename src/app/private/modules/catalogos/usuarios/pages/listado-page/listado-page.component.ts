@@ -3,19 +3,16 @@ import { Router } from '@angular/router';
 import { PageEvent } from '@angular/material/paginator';
 
 import { UsuariosService } from '../../service/usuarios.service';
+import { SnackBarService } from 'src/app/shared/services/snack-bar.service';
 
 import { TableHeader } from 'src/app/shared/components/listado/listado.component';
 import { AvatarComponent } from 'src/app/shared/components/avatar/avatar.component';
 import { EstatusComponent } from 'src/app/shared/components/estatus/estatus.component';
 import { DetailCellComponent } from 'src/app/shared/components/detail-cell/detail-cell.component';
 
-import { FindAndCountAllUsuarios, Usuario } from '../../interface/listado-usuarios-response.interface';
-
-interface Rol {
-  nombre: string;
-  tipo: string;
-  correo: string;
-}
+import { Rol } from 'src/app/models';
+import { ListadoUsuarios, Usuario } from '../../interface/listado-usuarios-response.interface';
+import { catchError, pipe, switchMap, tap } from 'rxjs';
 
 @Component({
   templateUrl: './listado-page.component.html',
@@ -28,9 +25,10 @@ export class ListadoPageComponent implements OnInit {
 
   private usuariosService = inject(UsuariosService);
   private router = inject(Router);
+  private snackBar = inject(SnackBarService);
 
   public headers: TableHeader[] = [];
-  public usuarios: FindAndCountAllUsuarios = { count: 0, rows: [] };
+  public usuarios: ListadoUsuarios = { count: 0, rows: [] };
 
   ngOnInit(): void {
     this.headers = [
@@ -40,8 +38,8 @@ export class ListadoPageComponent implements OnInit {
         dataPipe: this.handleUser.bind(this),
       },
       {
-        key: 'perfil.nombre',
-        label: 'Tipo de usuario',
+        key: 'rol.nombre',
+        label: 'Rol',
       },
       {
         label: 'Asesor / Tutor',
@@ -58,27 +56,26 @@ export class ListadoPageComponent implements OnInit {
     this.usuariosService
       .obtenerListadoUsuarios()
       .subscribe((response) => {
-        this.usuarios = response.usuarios;
+        this.usuarios.count = response.count;
+        this.usuarios.rows = response.rows;
       });
   }
 
-  handelRol({ asesor, tutor }: Usuario): Rol {
+  handelRol({ alumno, maestro }: Usuario): Partial<Rol> {
     const tipoUsuario = {
       nombre: 'Sin asignar',
       tipo: '- - -',
       correo: '',
     }
 
-    if (asesor) {
-      tipoUsuario.nombre = asesor.alumno.nombreCompleto;
-      tipoUsuario.tipo = 'Asesor';
-      tipoUsuario.correo = asesor.alumno.correo;
+    if (alumno) {
+      tipoUsuario.nombre = alumno.nombre + ' ' + alumno.apellido;
+      tipoUsuario.tipo = alumno.asesor ? 'Asesor' : 'Alumno';
     }
 
-    if (tutor) {
-      tipoUsuario.nombre = tutor.maestro.nombreCompleto;
-      tipoUsuario.tipo = 'Tutor';
-      tipoUsuario.correo = tutor.maestro.correo;
+    if (maestro) {
+      tipoUsuario.nombre = maestro.nombre + ' ' + maestro.apellido;
+      tipoUsuario.tipo = maestro.tutor ? 'Tutor' : 'Maestro';
     }
 
     return tipoUsuario;
@@ -89,8 +86,8 @@ export class ListadoPageComponent implements OnInit {
 
     return {
       username: user.username,
-      profilePicture: user.fotoUrl,
-      email: rol.correo || '- - -',
+      profilePicture: user.foto,
+      email: user.correoElectronico,
     }
   }
 
@@ -98,23 +95,46 @@ export class ListadoPageComponent implements OnInit {
     this.router.navigateByUrl('/admon/catalogos/usuarios/formulario');
   }
 
-  updateUser(id: string): void {
+  updateUser(id: number): void {
     this.router.navigateByUrl(`/admon/catalogos/usuarios/formulario/${id}`);
+  }
+
+  deleteUser(id: number | number[]): void {
+    this.usuariosService
+      .eliminarUsuario(id)
+      .pipe(
+        tap((response) => this.snackBar.success(response.mensaje!)),
+        switchMap(() => this.usuariosService.obtenerListadoUsuarios()),
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.ok) {
+            this.usuarios.count = response.count;
+            this.usuarios.rows = response.rows;
+          }
+        },
+      })
   }
 
   changePage(event: PageEvent): void {
     this.usuariosService
       .obtenerListadoUsuarios(event.pageSize, event.pageIndex + 1)
       .subscribe((response) => {
-        this.usuarios = response.usuarios;
+        this.usuarios.count = response.count;
+        this.usuarios.rows = response.rows;
       });
   }
 
   searchUser(value: string): void {
     this.usuariosService
       .obtenerListadoUsuarios(undefined, undefined, value)
-      .subscribe((response) => {
-        this.usuarios = response.usuarios;
-      });
+      .subscribe({
+        next: (response) => {
+          if (response.ok) {
+            this.usuarios.count = response.count;
+            this.usuarios.rows = response.rows;
+          }
+        },
+      })
   }
 }

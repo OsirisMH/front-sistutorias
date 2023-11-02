@@ -1,8 +1,8 @@
-<div>
-  <div>
+<div class="max-w-full">
+  <div class="max-w-full">
     <div>
       <div>
-        <div class="m-auto items-center w-[144px] h-[144px] p-2 rounded-full border-1 border-gray-200 border-dashed" role="presentation" tabindex="0">
+        <div class="m-auto items-center w-[150px] h-[150px] p-2 rounded-full border-1 border-gray-200 border-dashed" role="presentation" tabindex="0">
           <input
             accept="image/jpeg,image/png,image/gif"
             type="file"
@@ -13,14 +13,14 @@
           />
           <div class="w-full h-full rounded-full inline-block relative">
             <div *ngIf="image" class="w-full h-full inline-block relative rounded-full">
-              <div id="img-container" class="w-full h-full inline-block text-transparent rounded-full image-blur">
+              <div id="img-container" class="w-full h-full inline-block text-transparent rounded-full image-blur" [ngClass]="{'loaded': image}">
                 <img class="w-full h-full object-cover rounded-full" [src]="image" />
               </div>
             </div>
 
             <div
               (click)="inputFile.click()"
-              class="w-full h-full absolute rounded-full flex justify-center items-center flex-col gap-2 hover:opacity-[.72] cursor-pointer top-0 transition-opacity duration-300 ease-in-out"
+              class="w-full h-full absolute rounded-full flex justify-center items-center flex-col gap-2 hover:opacity-[.52] cursor-pointer top-0 transition-opacity duration-300 ease-in-out"
               [ngClass]="{
                 'bg-gray-100': !image,
                 'bg-black opacity-0': image
@@ -57,7 +57,7 @@
             </div>
           </div>
         </div>
-        <span class="mt-4 block text-center font-light text-[0.75rem] text-gray-400 leading-5">
+        <span class="mt-5 block text-center font-light text-[0.80rem] text-gray-400 leading-5">
           Permitidos *.jpeg, *.jpg, *.png, *.gif
           <br />
           tamaño máximo de {{maxSize / 1024 / 1024}} MB
@@ -65,10 +65,11 @@
       </div>
     </div>
 
-    <div *ngIf="error" class="w-100 bg-red-50 border-2 border-dashed border-red-300 rounded-md p-3 mt-6 mx-5">
-      <span class="text-black font-bold block text-[0.85rem] mb-2 text-ellipsis overflow-hidden w-full">{{ errorImageName }}</span>
+    <div *ngIf="error" class="bg-red-50 border-2 border-dashed border-red-300 rounded-md p-3 mt-6 mx-5">
+      <span class="text-black font-medium block text-[0.85rem] mb-2 overflow-hidden whitespace-nowrap text-ellipsis">{{ errorImageName }}</span>
       <span class="text-black font-light text-[0.80rem]">{{error}}</span>
     </div>
+
     <!-- <div>
       <label class="">
         <span class="MuiSwitch-root MuiSwitch-sizeMedium css-1p8rgh7">

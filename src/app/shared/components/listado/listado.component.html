@@ -3,11 +3,11 @@
   <div class="encabezados" [ngClass]="routeAnimationsElements">
     <h1 class="text-[1.125rem] text-blue-900">{{ title }}</h1>
     <p class="mt-2 text-sm font-normal text-neutral-600">{{ tableDescription }}</p>
-    <div class="w-full h-[1px] bg-neutral-200 my-8"></div>
+    <div class="w-full h-[1px] bg-neutral-200 my-6"></div>
   </div>
 
-  <div class="acciones flex justify-between items-center" [ngClass]="routeAnimationsElements">
-    <mat-form-field appearance="outline" class="expandible-input" [ngClass]="{'disabled': loading, 'expanded': txtBusqueda.value}">
+  <div class="flex justify-between items-center mb-3" [ngClass]="routeAnimationsElements">
+    <mat-form-field appearance="outline" class="expandible-input dense-2" [ngClass]="{'disabled': loading, 'expanded': txtBusqueda.value}" style="margin-bottom: -1.25em">
       <input
         matInput
         class="text-ellipsis overflow-hidden"
@@ -18,14 +18,23 @@
       <mat-icon matPrefix>search</mat-icon>
     </mat-form-field>
 
-    <div>
-      <button mat-icon-button aria-label="Imprimir usuarios">
+    <div class="flex items-center">
+      <button
+        *ngIf="selectedElements.length > 0"
+        mat-raised-button color="warn"
+        aria-label="Eliminar multiples registros"
+        class="tracking-normal text-sm fade-in"
+        (click)="multipleDelete()"
+      >
+        Eliminar {{ selectedElements.length }} registros
+      </button>
+      <button mat-icon-button aria-label="Imprimir registros">
         <mat-icon>print</mat-icon>
       </button>
-      <button mat-icon-button aria-label="Ordenar usuarios">
+      <button mat-icon-button aria-label="Ordenar registros">
         <mat-icon>sort</mat-icon>
       </button>
-      <button color="primary" mat-mini-fab aria-label="Agregar usuario" class="ml-1" (click)="add()">
+      <button color="primary" mat-mini-fab aria-label="Agregar registro" class="ml-1" (click)="add()">
         <mat-icon>add</mat-icon>
       </button>
     </div>
@@ -34,17 +43,29 @@
   <div class="flex flex-col" [ngClass]="routeAnimationsElements">
     <div class="my-2 overflow-x-auto sm:-max-6 lg:-mx-8">
       <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-        <div class="overflow-hidden sm:rounded-lg">
+        <div class="overflow-hidden sm:rounded-lg max-h-[400px] overflow-y-auto">
           <table class="table-auto min-w-full border-collapse border border-gray-200">
-            <thead class="bg-slate-100">
+            <thead class="bg-slate-100 sticky top-0 z-50">
               <tr>
+                <!-- Select all -->
+                <th>
+                  <mat-checkbox
+                    color="primary"
+                    [checked]="allElementsSelected"
+                    [indeterminate]="someElementSelected"
+                    (change)="selectAll($event.checked)"
+                  >
+                  </mat-checkbox>
+                </th>
+
+                <!-- Headers -->
                 <th *ngFor="let column of columns" scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider border border-gray-200">
                   {{ column.label }}
                 </th>
 
                 <!-- Actions -->
-                <th scope="col" class="relative px-2 py-3 border border-gray-200">
-                  <span class="sr-only">Acciones</span>
+                <th class="px-4 py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider border border-gray-200">
+                  Acciones
                 </th>
               </tr>
               <tr><th colspan="100%"><mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar></th></tr>
@@ -53,6 +74,15 @@
             <!-- Data table -->
             <tbody *ngIf="data.rows.length > 0" [ngClass]="{'disabled': loading}" class="text-sm">
               <tr *ngFor="let element of data.rows" class="last:border-b-0 border-0 border-b border-solid border-gray-200">
+                <td class="text-center">
+                  <mat-checkbox
+                    color="primary"
+                    (change)="toggleSelectedElement(element[idKey])"
+                    [checked]="selectedElements.indexOf(element[idKey]) > -1"
+                  >
+                  </mat-checkbox>
+                </td>
+
                 <td *ngFor="let column of columns" class="px-6 py-2 whitespace-nowrap text-sm font-normal text-gray-500">
                   <ng-container *ngIf="column.template; else defaultContent">
                     <ng-template [ngTemplateOutlet]="column.template" [ngTemplateOutletContext]="{ $implicit: column.dataPipe ? column.dataPipe(element) : elementValue(column.key, element) }"></ng-template>
@@ -94,12 +124,12 @@
                 </td> -->
 
                 <!-- Action -->
-                <td class="text-right w-[100px]">
+                <td class="text-right w-[150px] text-[10px] pr-2">
                   <button color="primary" mat-icon-button aria-label="Editar" (click)="edit(element[idKey])">
-                    <mat-icon>edit</mat-icon>
+                    <mat-icon class="text-[22px]">edit</mat-icon>
                   </button>
                   <button color="primary" mat-icon-button aria-label="Eliminar" (click)="delete(element[idKey])">
-                    <mat-icon>delete</mat-icon>
+                    <mat-icon class="text-[22px]">delete</mat-icon>
                   </button>
                 </td>
               </tr>
@@ -117,6 +147,7 @@
 
         </div>
         <mat-paginator
+          formFieldAppearance="fill"
           [disabled]="loading"
           [showFirstLastButtons]="true"
           (page)="pageChange($event)"

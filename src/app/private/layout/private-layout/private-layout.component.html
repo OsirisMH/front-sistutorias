@@ -1,6 +1,6 @@
 <aside
   #sidebar
-  class="sidebar h-full bg-white flex flex-col py-6 box-border fixed z-50"
+  class="sidebar h-full bg-white flex flex-col py-6 box-border fixed z-50 shadow-md"
 >
   <nav>
     <!-- Brand -->
@@ -11,7 +11,7 @@
       </div>
 
       <button id="btnMenu" mat-icon-button aria-label="boton de menu" (click)="colapsarMenu()">
-        <mat-icon class="text-neutral-600 rotate-180">start</mat-icon>
+        <mat-icon class="side-icon text-neutral-600 rotate-180">start</mat-icon>
       </button>
     </div>
 
@@ -23,18 +23,18 @@
         <div class="seccion flex flex-col gap-1 my-4">
 
           <!-- Titulo de la sección -->
-          <h5 class="text-slate-800 tracking-wider mb-4">Dashboard</h5>
+          <h5 class="text-slate-700 mb-4 text-xs uppercase">Dashboard</h5>
 
           <!-- Opciones 1 -->
           <div class="menu-item flex w-full">
             <a
               mat-button
               routerLink="/admon/inicio"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] text-blue-900"
             >
               <mat-icon>dashboard</mat-icon>
-              <span>Inicio</span>
+              <span class="text-sm">Inicio</span>
             </a>
           </div>
 
@@ -43,11 +43,11 @@
             <a
               mat-button
               routerLink="/admon/mapa"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>layers</mat-icon>
-              <span>Mapa</span>
+              <span class="text-sm">Mapa</span>
             </a>
           </div>
 
@@ -59,18 +59,18 @@
         <div class="seccion flex flex-col gap-1 my-4">
 
           <!-- Titulo de la sección -->
-          <h5 class="text-slate-800 tracking-wider mb-4">Actividades</h5>
+          <h5 class="text-slate-700 mb-4 text-xs uppercase">Actividades</h5>
 
           <!-- Opciones 1 -->
           <div class="menu-item flex w-full">
             <a
               mat-button
               routerLink="/admon/actividades/asesorias"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>cast_for_education</mat-icon>
-              <span>Asesorías</span>
+              <span class="text-sm">Asesorías</span>
             </a>
           </div>
 
@@ -79,11 +79,11 @@
             <a
               mat-button
               routerLink="/admon/actividades/pendientes"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>checklist</mat-icon>
-              <span>Pendientes</span>
+              <span class="text-sm">Pendientes</span>
             </a>
           </div>
 
@@ -95,18 +95,18 @@
         <div class="seccion flex flex-col gap-1 my-4">
 
           <!-- Titulo de la sección -->
-          <h5 class="text-slate-800 tracking-wider mb-4">Catálogos</h5>
+          <h5 class="text-slate-700 mb-4 text-xs uppercase">Catálogos</h5>
 
           <!-- Opciones 1 -->
           <div class="menu-item flex w-full">
             <a
               mat-button
               routerLink="/admon/catalogos/usuarios"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>account_circle</mat-icon>
-              <span>Usuarios</span>
+              <span class="text-sm">Usuarios</span>
             </a>
           </div>
 
@@ -115,11 +115,11 @@
             <a
               mat-button
               routerLink="/admon/catalogos/asesores"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>badge</mat-icon>
-              <span>Asesores</span>
+              <span class="text-sm">Asesores</span>
             </a>
           </div>
 
@@ -128,11 +128,11 @@
             <a
               mat-button
               routerLink="/admon/catalogos/maestros"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>supervisor_account</mat-icon>
-              <span>Maestros</span>
+              <span class="text-sm">Maestros</span>
             </a>
           </div>
 
@@ -141,11 +141,11 @@
             <a
               mat-button
               routerLink="/admon/catalogos/alumnos"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>school</mat-icon>
-              <span>Alumnos</span>
+              <span class="text-sm">Alumnos</span>
             </a>
           </div>
 
@@ -154,11 +154,11 @@
             <a
               mat-button
               routerLink="/admon/catalogos/materias"
-              class="w-full no-underline gap-2 flex text-[14px] font-normal"
+              class="w-full no-underline gap-2 flex text-[14px] font-normal tracking-normal"
               routerLinkActive="active bg-blue-100 !font-[500] !text-blue-900"
             >
               <mat-icon>auto_stories</mat-icon>
-              <span>Materias</span>
+              <span class="text-sm">Materias</span>
             </a>
           </div>
 
@@ -172,16 +172,19 @@
 <main class="cuerpo bg-slate-100">
   <div class="overlay" (click)="colapsarMenu()"></div>
   <div class="contenedor">
-    <header class="appbar flex flex-row gap-2 backdrop-blur-sm px-4 lg:px-10 bg-white/30">
+    <header class="appbar flex flex-row gap-2 backdrop-blur-sm px-4 lg:px-8 bg-white/30">
       <button mat-icon-button (click)="colapsarMenu()" class="menu-button">
         <mat-icon class="text-neutral-600 mr-0">menu</mat-icon>
       </button>
 
-      <div class="flex justify-center items-center text-lg font-extrabold">
-        <span class="bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500">
+      <div class="flex items-center text-lg font-medium welcome">
+        <p class="bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500 hidden md:inline">
+          <span class="font-light">Bienvenido de nuevo, </span><span class="font-medium">{{ nombreCompleto }}</span>
+        </p>
+        <p class="bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-blue-500 hidden md:inline">
           {{ fecha }}
           <!-- 12:14 PM -->
-        </span>
+        </p>
       </div>
 
       <div class="flex-1"></div>
@@ -195,7 +198,7 @@
       </button>
 
       <button mat-icon-button (click)="cerrarSesion()">
-        <img [src]="imagen" alt="Usuario" width="40px" height="40px" class="rounded-full aspect-square min-w-fit">
+        <img [src]="imagen" alt="Usuario" class="rounded-full aspect-square min-w-fit object-cover">
       </button>
     </header>
     <div class="px-2 py-2 lg:px-8 lg:py-3"  [@fadeAnimation]="animationValue">

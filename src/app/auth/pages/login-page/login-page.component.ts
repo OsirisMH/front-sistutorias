@@ -28,7 +28,7 @@ export class LoginPageComponent {
   private authService = inject( AuthService );
   private snackBar    = inject( MatSnackBar );
 
-  public horizontalPosition: MatSnackBarHorizontalPosition = 'start';
+  public horizontalPosition: MatSnackBarHorizontalPosition = 'end';
   public verticalPosition: MatSnackBarVerticalPosition = 'bottom';
   public matcher = new MyErrorStateMatcher();
   public ocultar = true;
@@ -80,7 +80,6 @@ export class LoginPageComponent {
             duration: 3000,
             horizontalPosition: this.horizontalPosition,
             verticalPosition: this.verticalPosition,
-            panelClass: ['custom-snackbar']
           });
           this.cargando = false;
           this.miFormulario.enable();

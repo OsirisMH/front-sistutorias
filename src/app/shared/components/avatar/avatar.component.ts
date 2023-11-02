@@ -7,7 +7,7 @@ import { Component, Input } from '@angular/core';
       <div class="flex-shrink-0 h-10 w-10">
         <div class="h-10 w-10 rounded-full absolute bg-slate-400 animate-pulse"></div>
         <img
-          class="h-10 w-10 rounded-full"
+          class="h-10 w-10 rounded-full object-cover"
           [src]="image"
           [alt]="name"
           (error)="handleImageError()"

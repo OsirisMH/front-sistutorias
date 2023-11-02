@@ -22,3 +22,29 @@ tbody.disabled {
     width: 45ch;
   }
 }
+
+.mat-mdc-paginator {
+  ::ng-deep .mat-paginator-navigation-previous,
+  ::ng-deep .mat-paginator-navigation-next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.fade-in {
+  animation: fadeIn ease 250ms;
+  -webkit-animation: fadeIn ease 250ms;
+  -moz-animation: fadeIn ease 250ms;
+  -o-animation: fadeIn ease 250ms;
+  -ms-animation: fadeIn ease 250ms;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

@@ -1,45 +1,32 @@
+import {
+  Alumno as AlumnoModelo,
+  Asesor as AsesorModelo,
+  Maestro as MaestroModelo,
+  Tutor as TutorModelo,
+  Usuario as UsuarioModelo,
+} from 'src/app/models';
 import { FindAndCountAll } from 'src/app/shared/interfaces/sequelize.interface';
+import { ServerResponse } from '../../../../../../../server.interface';
 
-export interface ListadoUsuariosResponse {
-  ok:       boolean;
-  usuarios: FindAndCountAllUsuarios;
-}
+export interface ObtenerListadoUsuariosResponse extends ServerResponse, FindAndCountAll<Usuario> { }
 
-export interface FindAndCountAllUsuarios extends FindAndCountAll<Usuario> { }
+export interface EliminarUsuarioResponse extends ServerResponse { }
 
-export interface Usuario {
-  id:         number;
-  username:   string;
-  habilitado: boolean;
-  perfil:     Perfil;
-  fotoUrl?:   string;
-  asesor:     Asesor | null;
-  tutor:      Tutor  | null;
-}
-
-export interface Asesor {
-  id: number;
+export interface Usuario extends Pick<UsuarioModelo, 'id' | 'username' | 'foto' | 'correoElectronico' | 'habilitado'> {
   alumno: Alumno;
-}
-
-export interface Alumno {
-  id: number;
-  nombreCompleto: string;
-  correo: string;
-}
-
-export interface Tutor {
-  id: number;
   maestro: Maestro;
 }
 
-export interface Maestro {
-  id: number;
-  nombreCompleto: string;
-  correo: string;
+export interface ListadoUsuarios extends FindAndCountAll<Usuario> { }
+
+export interface Alumno extends Pick<AlumnoModelo, 'id' | 'nombre' | 'apellido'> {
+  asesor: AsesorModelo;
 }
 
-export interface Perfil {
-  id:     number;
-  nombre: string;
+export interface Maestro extends Pick<MaestroModelo, 'id' | 'nombre' | 'apellido'> {
+  tutor: TutorModelo;
+}
+
+export interface SugerenciaAlumno extends Pick<AlumnoModelo, 'id' | 'nombre' | 'apellido'> {
+  nombreCompleto: string;
 }

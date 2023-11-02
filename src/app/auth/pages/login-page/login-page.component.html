@@ -1,28 +1,32 @@
 <div class="root">
   <div class="card flex flex-col justify-center">
+    <!-- Header -->
     <div class="logo-container">
       <img class="img" src="assets/images/FIC.png" alt="Logo FIC" width="70px">
-      <p class="title-container">
-        <span class="logo-title">Facultad de Informática Culiacán</span>
-        <span class="logo-subtitle">Sistema de Adminsitración - Tutorías</span>
+      <p class="text-start leading-6">
+        <span class="font-medium text-md">Facultad de Informática Culiacán</span>
+        <br>
+        <span class="font-light text-md">Sistema de Adminsitración - Tutorías</span>
       </p>
     </div>
+
+    <!-- Form -->
     <div class="contenido">
       <form autocomplete="off" [formGroup]="miFormulario" class="form" (ngSubmit)="iniciarSesion()">
         <span class="title mb-2">Iniciar sesión</span>
 
         <!-- Usuario -->
-        <mat-form-field class="textfield" appearance="fill">
-          <mat-label class="label">Usuario</mat-label>
-          <input matInput formControlName="usuario" [errorStateMatcher]="matcher" placeholder="Nombre de usuario, correo o telefono">
-          <mat-error class="error-hint" *ngIf="tieneError('usuario')">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Nombre de usuario</mat-label>
+          <input matInput formControlName="usuario" [errorStateMatcher]="matcher" placeholder="Username, correo o telefono">
+          <mat-error class="text-[14px] flex items-center gap-2 mt-1 -ms-5">
             <mat-icon>error</mat-icon>
-            {{ obtenerMensajeError('usuario') }}
+            <span>El usuario es obligatorio</span>
           </mat-error>
         </mat-form-field>
 
         <!-- Contraseña -->
-        <mat-form-field class="textfield" appearance="fill">
+        <mat-form-field class="textfield" appearance="outline">
           <mat-label class="label">Contraseña</mat-label>
           <input matInput [type]="tipoInputPassword" formControlName="password">
           <button
@@ -35,16 +39,16 @@
           >
             <mat-icon>{{ocultar ? 'visibility_off' : 'visibility'}}</mat-icon>
           </button>
-          <mat-error class="error-hint" *ngIf="tieneError('password')">
+          <mat-error class="text-[14px] flex items-center gap-2 mt-1 -ms-5">
             <mat-icon>error</mat-icon>
-            La contraseña es obligatoria
+            <span>La contraseña es obligatoria</span>
           </mat-error>
         </mat-form-field>
 
         <button
           mat-flat-button
           color="primary"
-          class="mt-2"
+          class="mt-2 text-sm"
           type="submit"
           [disabled]="cargando"
         >

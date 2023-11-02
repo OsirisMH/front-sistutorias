@@ -1,11 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-form-image',
   templateUrl: './form-image.component.html',
   styleUrls: ['./form-image.component.scss']
 })
-export class FormImageComponent {
+export class FormImageComponent implements OnChanges {
+  @Input() public src: string = '';
   @Input() public maxSize: number = 3.1 * 1024 * 1024;
   @Output() public onImageChange: EventEmitter<File | null> = new EventEmitter();
 
@@ -18,6 +19,12 @@ export class FormImageComponent {
   get fileName(): string | null {
     if (!this.imageFile) return null;
     return this.imageFile.name;
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['src'].currentValue !== changes['src'].previousValue) {
+      this.image = changes['src'].currentValue;
+    }
   }
 
   public imageChange(event: any): void {
